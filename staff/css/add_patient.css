@@ -1,0 +1,198 @@
+/* =========================
+   ADD PATIENT MODAL ONLY
+========================= */
+
+#addPatientModal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+}
+
+/* MODAL BOX */
+.patient-modal{
+
+    width:96vw;
+    max-width:1700px;
+    max-height:92vh;
+    overflow-y:auto;
+
+    background:#fff;
+    border-radius:18px;
+
+}
+
+/* HEADER */
+#addPatientModal .modal-header{
+    background:#001C42;
+    color:#fff;
+    padding:20px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+#addPatientModal .modal-header h2{
+    font-size:28px;
+    font-weight:700;
+}
+
+#addPatientModal .close-add-modal{
+    font-size:32px;
+    cursor:pointer;
+}
+
+/* FORM */
+#addPatientModal #patientForm{
+    padding:25px;
+}
+
+/* CARD SECTION */
+#addPatientModal .form-section{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+#addPatientModal .form-section h3{
+    color:#001C42;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+/* GRID */
+#addPatientModal .form-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:15px;
+}
+
+#addPatientModal .flex-2{
+    grid-column:span 2;
+}
+
+/* INPUTS */
+#addPatientModal .form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+#addPatientModal label{
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:8px;
+    color:#374151;
+}
+
+#addPatientModal input,
+#addPatientModal select{
+    height:50px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    padding:0 15px;
+    font-size:15px;
+    background:#fff;
+}
+
+#addPatientModal input:focus,
+#addPatientModal select:focus{
+    border-color:#2563eb;
+    outline:none;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* BUTTONS */
+#addPatientModal .modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:25px;
+}
+
+#addPatientModal .btn-create{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#addPatientModal .btn-create:hover{
+    background:#1d4ed8;
+}
+
+#addPatientModal .btn-cancel{
+    background:#e5e7eb;
+    color:#111827;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#addPatientModal .btn-cancel:hover{
+    background:#d1d5db;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    #addPatientModal .form-row{
+        grid-template-columns:1fr 1fr;
+    }
+
+    #addPatientModal .flex-2{
+        grid-column:span 2;
+    }
+
+}
+
+@media(max-width:600px){
+
+    #addPatientModal .form-row{
+        grid-template-columns:1fr;
+    }
+
+    #addPatientModal .flex-2{
+        grid-column:span 1;
+    }
+
+}
+
+/* FORCE FULL WIDTH */
+
+.custom-modal-content{
+
+    width:100% !important;
+    max-width:1700px !important;
+
+    background:transparent !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 auto !important;
+
+    box-shadow:none !important;
+
+}
+
+#addPatientModal .patient-modal{
+
+    width:95vw !important;
+    max-width:1700px !important;
+
+}

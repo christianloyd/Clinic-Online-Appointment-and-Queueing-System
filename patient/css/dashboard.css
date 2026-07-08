@@ -1,0 +1,188 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#d8e1ef;
+}
+
+.container{
+    display:flex;
+}
+
+.main-content{
+    margin-left:260px;
+     width:calc(100% - 260px); /* ✅ IMPORTANT FIX */
+    padding:25px;
+}
+
+.page-header{
+    margin-bottom:20px;
+}
+
+.page-header h2{
+    color:#032B5F;
+}
+
+/* CARD GRID */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+/* ANIMATED CARD (STAFF STYLE) */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    border-left:6px solid #032B5F;
+
+    text-align:center;
+    cursor:pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+/* CLICK EFFECT */
+.card:active{
+    transform:translateY(2px) scale(.96);
+    box-shadow:0 4px 8px rgba(0,0,0,.12);
+}
+
+/* TITLE */
+.card h3{
+    color:#666;
+    margin-bottom:10px;
+    transition:.25s ease;
+}
+
+/* NUMBER */
+.card h1{
+    color:#032B5F;
+    transition:.25s ease;
+}
+
+/* TEXT ANIMATION */
+.card:hover h3{
+    transform:translateX(5px);
+}
+
+.action-bar{
+    margin-bottom:20px;
+}
+
+.appointment-btn{
+    background:#032B5F;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.table-container{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#032B5F;
+    color:white;
+    padding:15px;
+}
+
+table td{
+    padding:15px;
+    border-bottom:1px solid #eee;
+}
+
+.status{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+}
+
+.pending{
+    background:orange;
+}
+
+.approved{
+    background:green;
+}
+
+.completed{
+    background:blue;
+}
+
+.cancelled{
+    background:red;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.table-container th,
+.table-container td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px;
+
+    white-space: nowrap;   /* NO WRAP */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* IMPORTANT */
+}
+.table-container th:nth-child(1),
+.table-container td:nth-child(1) {
+    width: 20%;
+}
+
+.table-container th:nth-child(2),
+.table-container td:nth-child(2) {
+    width: 20%;
+}
+
+.table-container th:nth-child(3),
+.table-container td:nth-child(3) {
+    width: 20%;
+}
+
+.table-container th:nth-child(4),
+.table-container td:nth-child(4) {
+    width: 25%;
+}
+
+.table-container th:nth-child(5),
+.table-container td:nth-child(5) {
+    width: 15%;
+}

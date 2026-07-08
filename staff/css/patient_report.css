@@ -1,0 +1,428 @@
+/* =========================
+   PATIENT REPORT
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.report-container{
+    margin-left:260px;
+    padding:25px;
+}
+
+.report-box{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.report-box h2{
+    color:#001C42;
+    margin-bottom:20px;
+}
+
+/* =========================
+   FILTER
+========================= */
+
+.filter-box{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.filter-box input,
+.filter-box select{
+
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+    min-width:150px;
+}
+
+.filter-box input:focus,
+.filter-box select:focus{
+
+    border-color:#001C42;
+
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+    color:#fff;
+    transition:.25s;
+    font-size:14px;
+
+}
+
+.btn-filter{
+
+    background:#001C42;
+
+}
+
+.btn-filter:hover{
+
+    background:#00306b;
+
+}
+
+.btn-reset{
+
+    background:#6c757d;
+
+}
+
+.btn-reset:hover{
+
+    background:#555;
+
+}
+
+.btn-print{
+
+    background:#198754;
+
+}
+
+.btn-print:hover{
+
+    background:#157347;
+
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-container{
+
+    max-height:600px;
+    overflow:auto;
+    border:1px solid #ddd;
+    border-radius:10px;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+}
+
+table th{
+
+    background:#001C42;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+    border:1px solid #d8d8d8;
+}
+
+table td{
+
+    padding:10px;
+    text-align:center;
+    border:1px solid #ddd;
+
+}
+
+/* alternate rows */
+
+tbody tr:nth-child(even){
+
+    background:#f8f9fa;
+
+}
+
+tbody tr:nth-child(odd){
+
+    background:#ffffff;
+
+}
+
+tbody tr:hover{
+
+    background:#dfefff;
+
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status{
+
+    padding:5px 12px;
+    border-radius:20px;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+}
+
+.status.Pending{
+
+    background:#f39c12;
+
+}
+
+.status.Approved{
+
+    background:#198754;
+
+}
+
+.status.Completed{
+
+    background:#0d6efd;
+
+}
+
+.status.Cancelled{
+
+    background:#dc3545;
+
+}
+
+/* =========================
+   VIEW BUTTON
+========================= */
+
+.btn-view{
+
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    background:#001C42;
+    color:#fff;
+    cursor:pointer;
+    transition:.25s;
+
+}
+
+.btn-view:hover{
+
+    background:#0d6efd;
+    transform:scale(1.08);
+
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+
+}
+
+.modal-content{
+
+    background:#fff;
+    width:800px;
+    max-width:95%;
+    border-radius:12px;
+    overflow:hidden;
+    animation:popup .25s ease;
+
+}
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(.9);
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+}
+
+/* =========================
+   MODAL HEADER
+========================= */
+
+.modal-header{
+
+    background:#001C42;
+    color:#fff;
+    padding:18px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+.modal-header h2{
+
+    font-size:22px;
+
+}
+
+.close-modal{
+
+    font-size:28px;
+    cursor:pointer;
+
+}
+
+/* =========================
+   MODAL BODY
+========================= */
+
+.modal-body{
+
+    padding:25px;
+    max-height:75vh;
+    overflow-y:auto;
+
+}
+
+.info-grid{
+
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:12px;
+
+}
+
+.info-grid div{
+
+    padding:10px;
+    border-bottom:1px solid #ececec;
+
+}
+
+.info-grid strong{
+
+    color:#001C42;
+
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print{
+
+.no-print{
+
+display:none !important;
+
+}
+
+.report-container{
+
+margin:0;
+
+padding:0;
+
+}
+
+.report-box{
+
+box-shadow:none;
+
+border:none;
+
+}
+
+body{
+
+background:#fff;
+
+}
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.report-container{
+
+margin-left:0;
+padding:15px;
+
+}
+
+.filter-box{
+
+flex-direction:column;
+
+}
+
+.filter-box input,
+.filter-box select,
+.btn{
+
+width:100%;
+
+}
+
+.info-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.modal-content{
+
+width:96%;
+
+}
+
+}

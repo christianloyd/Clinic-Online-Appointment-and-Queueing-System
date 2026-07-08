@@ -1,0 +1,161 @@
+/* =========================
+   SIDEBAR
+========================= */
+.logout-section a{
+    background:#13080a !important;
+    color:white !important;
+}
+.sidebar{
+    width:260px;
+    min-width:260px;
+    height:100vh;
+
+    background:#001C42;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+/* LOGO */
+
+.sidebar-logo{
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.sidebar-logo h2{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.sidebar-logo span{
+    font-size:13px;
+    opacity:.8;
+}
+
+/* MENU */
+
+.sidebar-menu{
+    list-style:none;
+    padding:15px;
+    flex:1;
+}
+
+.sidebar-menu li{
+    margin-bottom:10px;
+}
+
+/* MENU BOX */
+
+.sidebar-menu li a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 16px;
+
+    text-decoration:none;
+    color:#fff;
+
+    border-radius:12px;
+
+    font-size:16px;
+    font-weight:500;
+
+    background:rgba(255,255,255,.08);
+
+    transition:all .3s ease;
+}
+
+/* ICON */
+
+.sidebar-menu li a i{
+    width:22px;
+    font-size:18px;
+    text-align:center;
+}
+
+/* HOVER */
+
+.sidebar-menu li a:hover{
+    background:#0A2F6B;
+    transform:translateX(4px);
+}
+
+/* ACTIVE PAGE */
+
+.sidebar-menu .active a{
+    background:#0A2F6B;
+    border-left:4px solid #4DA3FF;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+/* LOGOUT */
+
+.logout-section{
+    padding:15px;
+}
+
+.logout-section a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 16px;
+    text-decoration:none;
+
+    background:#000;
+    color:#fff;
+
+    border-radius:12px;
+
+    transition:.3s;
+}
+
+/* hover */
+.logout-section a:hover{
+    background:#111;
+    transform:translateX(3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .sidebar-logo h2,
+    .sidebar-logo span{
+        display:none;
+    }
+
+    .sidebar-menu li a{
+        justify-content:center;
+        padding:14px;
+        font-size:0;
+    }
+
+    .sidebar-menu li a i{
+        font-size:20px;
+        width:auto;
+    }
+
+    .logout-section a{
+        justify-content:center;
+        font-size:0;
+    }
+
+    .logout-section a i{
+        font-size:20px;
+    }
+}

@@ -1,0 +1,195 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#dae9f2;
+}
+
+.container{
+display:flex;
+}
+
+.main-content{
+margin-left:260px;
+padding:30px;
+width:100%;
+}
+
+.doctor-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.doctor-header h2{
+color:#001C42;
+}
+
+#searchDoctor{
+width:250px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.doctor-table-container{
+background:#fff;
+padding:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    border:1px solid #d6d6d6;
+}
+
+th{
+background:#42608b;
+color:#fff;
+padding:15px;
+text-align:center;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+tbody tr:nth-child(even){
+background:#f5f7fb;
+}
+
+.doctor-photo{
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #001C42;
+}
+
+.view-btn{
+width:40px;
+height:40px;
+border:none;
+border-radius:50%;
+background:#0d6efd;
+color:#fff;
+cursor:pointer;
+}
+
+.view-btn:hover{
+background:#0b5ed7;
+}
+
+/* MODAL */
+
+.custom-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.custom-modal-content{
+width:900px;
+max-width:95%;
+max-height:80vh;      /* dili motaas sa 85% sa screen */
+background:#fff;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+.custom-modal-header{
+background:#001C42;
+color:#fff;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+#closeDoctorModal{
+font-size:28px;
+cursor:pointer;
+}
+
+.modal-body{
+padding:10px;
+overflow-y:auto;
+flex:1;
+}
+
+#doctorName{
+color:#001C42;
+margin-bottom:5px;
+}
+
+#doctorSpecialization{
+margin-bottom:20px;
+font-weight:600;
+}
+
+.schedule-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.schedule-table th{
+background:#001C42;
+color:#fff;
+padding:12px;
+}
+
+.schedule-table td{
+padding:12px;
+border:1px solid #ddd;
+}
+
+.view-month-btn {
+
+background: #007bff;
+color: white;
+border: none;
+padding: 8px 12px;
+border-radius: 5px;
+cursor: pointer;
+
+}
+
+.view-month-btn:hover {
+
+background: #0056b3;
+
+}
+
+.back-btn {
+background: #28a745;
+color: white;
+border: none;
+padding: 8px 15px;
+border-radius: 5px;
+margin-bottom: 15px;
+cursor: pointer;
+
+}
+
+.back-btn:hover {
+background: #218838;
+}

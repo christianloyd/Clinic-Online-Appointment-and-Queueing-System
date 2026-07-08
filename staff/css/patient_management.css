@@ -1,0 +1,230 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#dae9f2;
+}
+
+.container{
+    display:flex;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content{
+    margin-left:260px;
+    padding:30px;
+    width:100%;
+    background:#dae9f2;
+}
+
+/* =========================
+   HEADER
+========================= */
+.patient-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.btn-add{
+    background:#001C42;
+    color:#fff;
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-add:hover{
+    background:#00306e;
+}
+
+#searchPatient{
+    padding:10px;
+    width:260px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* =========================
+   TABLE
+========================= */
+.patient-table-container{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#001C42;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tbody tr:nth-child(odd){
+    background:#fff;
+}
+
+tbody tr:nth-child(even){
+    background:#e9eef7;
+}
+
+tbody tr:hover{
+    background:#f5f8ff;
+}
+
+/* =========================
+   STATUS
+========================= */
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:#fff;
+}
+
+.status.approved{
+    background:#198754;
+}
+
+.status.completed{
+    background:#0d6efd;
+}
+
+.status.cancelled{
+    background:#6c757d;
+}
+
+/* =========================
+   VIEW BUTTON
+========================= */
+.btn-view{
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-view:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   PATIENT INFO MODAL
+========================= */
+
+.custom-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.65);
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.custom-modal-content{
+    width:750px;
+    max-width:95%;
+    background:#ffffff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    animation:modalShow .25s ease;
+}
+
+@keyframes modalShow{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER */
+
+.custom-modal-header{
+    background:linear-gradient(135deg,#001C42,#003d8f);
+    color:#fff;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.custom-modal-header h2{
+    font-size:24px;
+    font-weight:600;
+}
+
+#closeModal{
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* BODY */
+
+.modal-body{
+    padding:25px;
+    max-height:75vh;
+    overflow-y:auto;
+}
+
+/* CARDS */
+
+.modal-section{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:18px;
+}
+
+.modal-section h3{
+    color:#001C42;
+    margin-bottom:15px;
+    border-left:4px solid #001C42;
+    padding-left:10px;
+}
+
+.modal-section p{
+    margin-bottom:8px;
+    font-size:14px;
+    color:#333;
+}
+
+.modal-section span{
+    font-weight:600;
+    color:#001C42;
+}

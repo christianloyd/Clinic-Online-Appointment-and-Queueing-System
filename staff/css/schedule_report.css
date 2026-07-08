@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #eef3f8;
+    color: #1f2937;
+    overflow-x: hidden;
+}
+
+/* ===========================================
+   ROOT LAYOUT SYSTEM (IMPORTANT)
+=========================================== */
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* ===========================================
+   SIDEBAR (FIXED)
+=========================================== */
+
+.sidebar {
+    width: 260px !important;
+    min-width: 260px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+
+    background: #0f2a43;
+    color: #fff;
+
+    z-index: 999;
+    overflow-y: auto;
+}
+
+/* ===========================================
+   MAIN CONTENT WRAPPER (FIXED OFFSET)
+=========================================== */
+
+.report-container,
+.summary-container,
+.main-content {
+    margin-left: 260px !important;
+    width: calc(100% - 260px);
+    padding: 25px;
+
+    transition: all 0.3s ease;
+}
+
+/* ===========================================
+   REPORT BOX (CARD STYLE)
+=========================================== */
+
+.report-box,
+.summary-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+}
+
+/* ===========================================
+   HEADER TITLE
+=========================================== */
+
+.report-box h2,
+.summary-box h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #0f2a43;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===========================================
+   FILTER SECTION
+=========================================== */
+
+.filter-box {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-box input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* ===========================================
+   BUTTON SYSTEM
+=========================================== */
+
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.btn-filter {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-filter:hover {
+    background: #1d4ed8;
+}
+
+.btn-print {
+    background: #10b981;
+    color: white;
+}
+
+.btn-print:hover {
+    background: #059669;
+}
+
+/* ===========================================
+   TABLE DESIGN (SYSTEM GRADE)
+=========================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+thead {
+    background: #0f2a43;
+    color: #fff;
+}
+
+th {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+    font-weight: 500;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f3f4f6;
+}
+
+/* ===========================================
+   STATUS BADGES
+=========================================== */
+
+.status-full {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.status-available {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+/* ===========================================
+   PRINT MODE
+=========================================== */
+
+@media print {
+
+    .sidebar {
+        display: none !important;
+    }
+
+    .report-container,
+    .summary-container,
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+        padding: 0;
+    }
+
+    .filter-box,
+    .btn {
+        display: none !important;
+    }
+
+    .report-box,
+    .summary-box {
+        box-shadow: none;
+        border: none;
+    }
+}

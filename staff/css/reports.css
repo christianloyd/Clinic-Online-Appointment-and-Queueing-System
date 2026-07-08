@@ -1,0 +1,239 @@
+/* =========================
+   REPORTS MODULE DESIGN
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+/* MAIN WRAPPER */
+.report-container {
+    margin-left: 260px;
+    padding: 25px;
+}
+
+/* REPORT BOX */
+.report-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* TITLE */
+.report-box h2 {
+    margin-bottom: 20px;
+    color: #001C42;
+}
+
+/* FILTER SECTION */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+.filter-box input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 9px 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-print {
+    background: #001C42;
+    color: #fff;
+}
+
+.btn-print:hover {
+    background: #00306b;
+}
+
+/* =========================
+   TABLE DESIGN
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* HEADER */
+table thead {
+    background: #001C42;
+    color: #fff;
+}
+
+table th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+table th,
+table td {
+    text-align: center;
+    padding: 12px;
+
+    border-right: 1px solid #bebaba;  /* vertical line */
+    border-bottom: 1px solid #4c4848; /* horizontal line */
+}
+
+/* CELLS */
+table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* =========================
+   ROW COLORS (STRIPED TABLE)
+========================= */
+
+/* even rows */
+table tbody tr:nth-child(even) {
+    background: #f3f6ff;
+}
+
+/* odd rows */
+table tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+/* hover effect */
+table tbody tr:hover {
+    background: #e6eeff;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status.Pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.Approved {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status.Completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.Cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* =========================
+   PRINT MODE
+========================= */
+
+@media print {
+
+    body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .report-container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .report-box {
+        box-shadow: none;
+        border: none;
+    }
+
+    table {
+        border: 1px solid #000;
+    }
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+/* PENDING = ORANGE */
+.status.Pending {
+    background: #fff3cd;
+    color: #ff9800;
+}
+
+/* APPROVED = GREEN */
+.status.Approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* CANCELLED = RED */
+.status.Cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* COMPLETED = BLUE (optional) */
+.status.Completed {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.table-wrapper {
+    max-height: 450px;   /* control height */
+    overflow-y: auto;    /* vertical scroll */
+    overflow-x: auto;    /* horizontal scroll if needed */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+/* make header sticky */
+table thead th {
+    position: sticky;
+    top: 0;
+    background: #001C42;
+    color: #fff;
+    z-index: 2;
+}

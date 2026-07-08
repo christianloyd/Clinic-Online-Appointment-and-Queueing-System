@@ -1,0 +1,170 @@
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:260px;
+    min-width:260px;
+    height:100vh;
+
+    background:#001C42;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+
+.sidebar-logo{
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.sidebar-logo h2{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.sidebar-logo span{
+    font-size:13px;
+    opacity:.8;
+}
+
+/* MENU */
+
+.sidebar-menu{
+    list-style:none;
+    padding:15px;
+}
+
+.sidebar-menu li{
+    margin-bottom:10px;
+}
+
+/* MENU BOX */
+
+.sidebar-menu li a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 16px;
+
+    text-decoration:none;
+    color:#fff;
+
+    border-radius:12px;
+
+    font-size:16px;
+    font-weight:500;
+
+    background:rgba(255,255,255,.08);
+
+    transition:all .3s ease;
+}
+
+/* ICON */
+
+.sidebar-menu li a i{
+    width:22px;
+    font-size:18px;
+    text-align:center;
+}
+
+/* HOVER */
+
+.sidebar-menu li a:hover{
+    background:#0A2F6B;
+    transform:translateX(4px);
+}
+
+/* ACTIVE PAGE */
+
+.sidebar-menu .active a{
+    background:#0A2F6B;
+    border-left:4px solid #4DA3FF;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:80px;
+        min-width:80px;
+    }
+
+    .sidebar-logo h2,
+    .sidebar-logo span{
+        display:none;
+    }
+
+    .sidebar-menu li a{
+        justify-content:center;
+        padding:14px;
+        font-size:0;
+    }
+
+    .sidebar-menu li a i{
+        font-size:20px;
+        width:auto;
+    }
+}
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+}
+
+.sidebar-menu{
+    flex:1;
+}
+
+.logout-section a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    text-decoration:none;
+    color:#010000;
+    border-radius:12px;
+}
+
+.sidebar-logo{
+    text-align:center;
+    padding:15px 10px;
+}
+
+.sidebar-logo img.doctor-profile{
+    width:45px !important;
+    height:45px !important;
+    min-width:45px !important;
+    min-height:45px !important;
+    max-width:45px !important;
+    max-height:45px !important;
+
+    border-radius:50% !important;
+    object-fit:cover !important;
+    border:2px solid #fff;
+
+    display:block;
+    margin:0 auto 8px;
+}
+
+.doctor-default{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#fff;
+    color:#1b4f9c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    margin:0 auto 8px;
+}
