@@ -14,68 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedAppointment = "";
 
     // =========================
-    // SEARCH
+    // SEARCH & STATUS FILTER
+    // (Removed: Native PHP server-side pagination handles this now)
     // =========================
-
-    if (search) {
-
-        search.addEventListener("keyup", function () {
-
-            let value = this.value.toLowerCase();
-
-            document.querySelectorAll("#appointmentTable tr").forEach(row => {
-
-                row.style.display = row.innerText.toLowerCase().includes(value)
-                    ? ""
-                    : "none";
-
-            });
-
-        });
-
-    }
-
-    // =========================
-    // STATUS FILTER
-    // =========================
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-
-        btn.addEventListener("click", function () {
-
-            document.querySelectorAll(".tab-btn").forEach(tab => {
-                tab.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-            const selectedStatus = this.dataset.status.toLowerCase();
-
-            const rows = document.querySelectorAll("#appointmentTable tr");
-
-            rows.forEach(row => {
-
-                const badge = row.querySelector(".status");
-
-                if (!badge) return;
-
-                const rowStatus = badge.textContent.trim().toLowerCase();
-
-                if (selectedStatus === "all" || rowStatus === selectedStatus) {
-
-                    row.style.display = "";
-
-                } else {
-
-                    row.style.display = "none";
-
-                }
-
-            });
-
-        });
-
-    });
 
     // =========================
     // VIEW PREVIEW
@@ -568,4 +509,3 @@ Failed to load preview.
     });
 
 });
-document.querySelector('.tab-btn.active').click();

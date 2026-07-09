@@ -13,7 +13,7 @@ while ($doctor = mysqli_fetch_assoc($docQuery)) {
     $doctor_id = $doctor['doctor_id'];
     $doctor_name = $doctor['doctor_name'];
     $specialization = $doctor['specialization'];
-    $profile_photo = $doctor['profile_photo'] ? "/clinic-system/uploads/doctors/" . $doctor['profile_photo'] : "";
+    $profile_photo = $doctor['profile_photo'] ? "uploads/doctors/" . $doctor['profile_photo'] : "";
 
     // 2. Check if doctor is available on that date
     $schedQuery = mysqli_query($conn, "

@@ -2,11 +2,73 @@
 session_start();
 include("../config/database.php");
 
+if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'staff'){
+    header("Location: ../authentication/login.php");
+    exit();
+}
+
 $current_page = basename($_SERVER['PHP_SELF']);
 
 $report_type = $_GET['type'] ?? 'daily';
 $report_date = $_GET['date'] ?? date('Y-m-d');
 $report_month = $_GET['month'] ?? date('Y-m');
+
+// Filter clause
+$where = "";
+if ($report_type == 'daily') {
+    $where = "WHERE DATE(dsd.schedule_date) = '" . mysqli_real_escape_string($conn, $report_date) . "'";
+} else {
+    $where = "WHERE DATE_FORMAT(dsd.schedule_date, '%Y-%m') = '" . mysqli_real_escape_string($conn, $report_month) . "'";
+}
+
+// 1. CARDS QUERY
+$cardsSql = "
+    SELECT 
+        COUNT(a.appointment_id) as total_bookings,
+        SUM(CASE WHEN a.status = 'Approved' THEN 1 ELSE 0 END) as approved_count,
+        SUM(CASE WHEN a.status = 'Pending' THEN 1 ELSE 0 END) as pending_count,
+        SUM(CASE WHEN a.status = 'Cancelled' THEN 1 ELSE 0 END) as cancelled_count,
+        SUM(CASE WHEN a.status = 'Completed' THEN 1 ELSE 0 END) as completed_count
+    FROM appointments a
+    LEFT JOIN doctor_schedule_dates dsd ON a.schedule_date_id = dsd.id
+    $where
+";
+$cardsResult = mysqli_query($conn, $cardsSql);
+$counts = mysqli_fetch_assoc($cardsResult);
+
+$doctorCountSql = "SELECT COUNT(*) as active_doctors FROM doctors";
+$doctors = mysqli_fetch_assoc(mysqli_query($conn, $doctorCountSql))['active_doctors'] ?? 0;
+
+// 2. TOP DOCTORS
+$topDoctorsSql = "
+    SELECT 
+        d.doctor_name, 
+        d.specialization, 
+        COUNT(a.appointment_id) as total_patients
+    FROM appointments a
+    INNER JOIN doctors d ON a.doctor_id = d.doctor_id
+    LEFT JOIN doctor_schedule_dates dsd ON a.schedule_date_id = dsd.id
+    $where
+    GROUP BY d.doctor_id
+    ORDER BY total_patients DESC
+    LIMIT 5
+";
+$topDoctorsResult = mysqli_query($conn, $topDoctorsSql);
+
+// 3. DEPARTMENT SUMMARY
+$deptSql = "
+    SELECT 
+        d.specialization as department, 
+        COUNT(a.appointment_id) as total_bookings
+    FROM appointments a
+    INNER JOIN doctors d ON a.doctor_id = d.doctor_id
+    LEFT JOIN doctor_schedule_dates dsd ON a.schedule_date_id = dsd.id
+    $where
+    GROUP BY d.specialization
+    ORDER BY total_bookings DESC
+";
+$deptResult = mysqli_query($conn, $deptSql);
+
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +83,19 @@ $report_month = $_GET['month'] ?? date('Y-m');
 
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+    
+    <script>
+        function toggleFilterInputs() {
+            var type = document.getElementById("typeSelect").value;
+            if (type === 'daily') {
+                document.getElementById("dailyInput").style.display = 'inline-block';
+                document.getElementById("monthInput").style.display = 'none';
+            } else {
+                document.getElementById("dailyInput").style.display = 'none';
+                document.getElementById("monthInput").style.display = 'inline-block';
+            }
+        }
+    </script>
 </head>
 
 <body>
@@ -45,9 +119,9 @@ $report_month = $_GET['month'] ?? date('Y-m');
         <!-- FILTER -->
         <!-- ========================= -->
 
-        <form method="GET" class="filter-box">
+        <form method="GET" class="filter-box no-print">
 
-            <select name="type" id="typeSelect">
+            <select name="type" id="typeSelect" onchange="toggleFilterInputs()">
 
                 <option value="daily"
                     <?= $report_type == 'daily' ? 'selected' : '' ?>>
@@ -77,7 +151,7 @@ $report_month = $_GET['month'] ?? date('Y-m');
                 <?= $report_type == 'daily' ? 'style="display:none;"' : '' ?>
             >
 
-            <button class="btn btn-primary">
+            <button type="submit" class="btn btn-primary">
                 <i class="fa-solid fa-filter"></i>
                 Generate
             </button>
@@ -102,32 +176,32 @@ $report_month = $_GET['month'] ?? date('Y-m');
 
             <div class="card">
                 <h3>Total Bookings</h3>
-                <span id="totalBookings">0</span>
+                <span><?= $counts['total_bookings'] ?? 0 ?></span>
             </div>
 
             <div class="card approved">
                 <h3>Approved</h3>
-                <span id="approvedCount">0</span>
+                <span><?= $counts['approved_count'] ?? 0 ?></span>
             </div>
 
             <div class="card pending">
                 <h3>Pending</h3>
-                <span id="pendingCount">0</span>
+                <span><?= $counts['pending_count'] ?? 0 ?></span>
             </div>
 
             <div class="card cancelled">
                 <h3>Cancelled</h3>
-                <span id="cancelledCount">0</span>
+                <span><?= $counts['cancelled_count'] ?? 0 ?></span>
             </div>
 
             <div class="card completed">
                 <h3>Completed</h3>
-                <span id="completedCount">0</span>
+                <span><?= $counts['completed_count'] ?? 0 ?></span>
             </div>
 
             <div class="card doctors">
                 <h3>Active Doctors</h3>
-                <span id="doctorCount">0</span>
+                <span><?= $doctors ?></span>
             </div>
 
         </div>
@@ -159,8 +233,18 @@ $report_month = $_GET['month'] ?? date('Y-m');
 
                     </thead>
 
-                    <tbody id="doctorTable">
-
+                    <tbody>
+                        <?php if(mysqli_num_rows($topDoctorsResult) > 0): ?>
+                            <?php while($row = mysqli_fetch_assoc($topDoctorsResult)): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($row['doctor_name']) ?></td>
+                                <td><?= htmlspecialchars($row['specialization']) ?></td>
+                                <td><?= htmlspecialchars($row['total_patients']) ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <tr><td colspan="3">No records found for this period.</td></tr>
+                        <?php endif; ?>
                     </tbody>
 
                 </table>
@@ -198,8 +282,17 @@ $report_month = $_GET['month'] ?? date('Y-m');
 
                     </thead>
 
-                    <tbody id="departmentTable">
-
+                    <tbody>
+                        <?php if(mysqli_num_rows($deptResult) > 0): ?>
+                            <?php while($row = mysqli_fetch_assoc($deptResult)): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($row['department']) ?></td>
+                                <td><?= htmlspecialchars($row['total_bookings']) ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <tr><td colspan="2">No records found for this period.</td></tr>
+                        <?php endif; ?>
                     </tbody>
 
                 </table>
@@ -237,8 +330,23 @@ $report_month = $_GET['month'] ?? date('Y-m');
 
                     </thead>
 
-                    <tbody id="statusTable">
-
+                    <tbody>
+                        <tr>
+                            <td><span class="status Approved">Approved</span></td>
+                            <td><?= $counts['approved_count'] ?? 0 ?></td>
+                        </tr>
+                        <tr>
+                            <td><span class="status Pending">Pending</span></td>
+                            <td><?= $counts['pending_count'] ?? 0 ?></td>
+                        </tr>
+                        <tr>
+                            <td><span class="status Cancelled">Cancelled</span></td>
+                            <td><?= $counts['cancelled_count'] ?? 0 ?></td>
+                        </tr>
+                        <tr>
+                            <td><span class="status Completed">Completed</span></td>
+                            <td><?= $counts['completed_count'] ?? 0 ?></td>
+                        </tr>
                     </tbody>
 
                 </table>
@@ -250,7 +358,6 @@ $report_month = $_GET['month'] ?? date('Y-m');
     </div>
 
 </div>
-<script src="js/summary_report.js"></script>
 
 </body>
 </html>

@@ -231,10 +231,24 @@ if($update){
         $doctorName = $doctorDetails ? $doctorDetails['doctor_name'] : "Hospital Staff";
         $apptDate = date("F d, Y", strtotime($row['schedule_date']));
         
-        $subject = "APPOINTMENT CONFIRMATION - Mindero Hospital";
+        // Dynamically load clinic settings with safe fallbacks
+        $clinicName = "St. Luke's Medical Clinic";
+        $clinicAddress = "123 Health Ave, Cebu City, Philippines";
+        $clinicContact = "+63 912 345 6789";
+        $table_check = mysqli_query($conn, "SHOW TABLES LIKE 'clinic_settings'");
+        if ($table_check && mysqli_num_rows($table_check) > 0) {
+            $settingsQuery = mysqli_query($conn, "SELECT clinic_name, address, contact FROM clinic_settings WHERE id=1 LIMIT 1");
+            if ($settingsQuery && $settings = mysqli_fetch_assoc($settingsQuery)) {
+                $clinicName = $settings['clinic_name'];
+                $clinicAddress = $settings['address'];
+                $clinicContact = $settings['contact'];
+            }
+        }
+
+        $subject = "APPOINTMENT CONFIRMATION - " . $clinicName;
         $bodyHtml = "
             <div style=\"font-family: Arial, sans-serif; color: #333; line-height: 1.6;\">
-                <h2 style=\"color: #032B5F;\">MINDERO HOSPITAL</h2>
+                <h2 style=\"color: #032B5F;\">" . htmlspecialchars(strtoupper($clinicName)) . "</h2>
                 <p>Hello, <strong>" . htmlspecialchars($toName) . "</strong>!</p>
                 <p>Good news! Your appointment request has been <strong>APPROVED</strong>.</p>
                 <hr style=\"border: none; border-top: 1px solid #ddd;\" />
@@ -252,7 +266,8 @@ if($update){
                     <li>Bring a valid ID and any previous medical records.</li>
                 </ul>
                 <p>We look forward to serving you.</p>
-                <p style=\"font-size: 12px; color: #666; margin-top: 20px;\">Mindero Hospital, Kalasan, Pagadian City, Zamboanga del Sur<br>Contact No.: 0965-7435-678</p>
+                <hr style=\"border: none; border-top: 1px solid #ddd;\" />
+                <p style=\"font-size: 12px; color: #666; margin-top: 20px;\">" . htmlspecialchars($clinicName) . ", " . htmlspecialchars($clinicAddress) . "<br>Contact No.: " . htmlspecialchars($clinicContact) . "</p>
             </div>
         ";
         

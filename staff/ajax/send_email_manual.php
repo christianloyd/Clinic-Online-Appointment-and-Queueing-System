@@ -104,13 +104,27 @@ if($row['status']=="Approved"){
     $reminder = "Waiting for hospital approval.";
 }
 
-$subject = "$title - Mindero Hospital";
+// Dynamically load clinic settings with safe fallbacks
+$clinicName = "St. Luke's Medical Clinic";
+$clinicAddress = "123 Health Ave, Cebu City, Philippines";
+$clinicContact = "+63 912 345 6789";
+$table_check = mysqli_query($conn, "SHOW TABLES LIKE 'clinic_settings'");
+if ($table_check && mysqli_num_rows($table_check) > 0) {
+    $settingsQuery = mysqli_query($conn, "SELECT clinic_name, address, contact FROM clinic_settings WHERE id=1 LIMIT 1");
+    if ($settingsQuery && $settings = mysqli_fetch_assoc($settingsQuery)) {
+        $clinicName = $settings['clinic_name'];
+        $clinicAddress = $settings['address'];
+        $clinicContact = $settings['contact'];
+    }
+}
+
+$subject = "$title - " . $clinicName;
 $apptDate = date("F d, Y", strtotime($row['schedule_date']));
 
 $bodyHtml = "
 <div style=\"font-family: Arial, sans-serif; color: #333; line-height: 1.6;\">
-    <h2 style=\"color: #032B5F;\">MINDERO HOSPITAL</h2>
-    <p style=\"font-size: 12px; color: #666;\">Kalasan, Pagadian City, Zamboanga del Sur</p>
+    <h2 style=\"color: #032B5F;\">" . htmlspecialchars(strtoupper($clinicName)) . "</h2>
+    <p style=\"font-size: 12px; color: #666;\">" . htmlspecialchars($clinicAddress) . "</p>
     <hr style=\"border: none; border-top: 1px solid #ddd;\" />
     
     <p>Hello, <strong>" . htmlspecialchars($row['full_name']) . "</strong>!</p>
@@ -150,10 +164,9 @@ $bodyHtml = "
     
     <hr style=\"border: none; border-top: 1px solid #ddd;\" />
     <p style=\"font-size: 12px; color: #666;\">
-        Mindero Hospital<br>
-        Kalasan, Pagadian City, Zamboanga del Sur<br>
-        Contact No.: 0965-7435-678<br>
-        Email: info@minderohospital.com
+        " . htmlspecialchars($clinicName) . "<br>
+        " . htmlspecialchars($clinicAddress) . "<br>
+        Contact No.: " . htmlspecialchars($clinicContact) . "
     </p>
 </div>
 ";

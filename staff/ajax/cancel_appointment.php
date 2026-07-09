@@ -77,10 +77,24 @@ if($update){
         $scheduleTime = $row['schedule_time'];
         $appointmentCode = empty($row['appointment_code']) ? "APPT-CODE-N/A" : $row['appointment_code'];
         
-        $subject = "APPOINTMENT CANCELLED - Mindero Hospital";
+        // Dynamically load clinic settings with safe fallbacks
+        $clinicName = "St. Luke's Medical Clinic";
+        $clinicAddress = "123 Health Ave, Cebu City, Philippines";
+        $clinicContact = "+63 912 345 6789";
+        $table_check = mysqli_query($conn, "SHOW TABLES LIKE 'clinic_settings'");
+        if ($table_check && mysqli_num_rows($table_check) > 0) {
+            $settingsQuery = mysqli_query($conn, "SELECT clinic_name, address, contact FROM clinic_settings WHERE id=1 LIMIT 1");
+            if ($settingsQuery && $settings = mysqli_fetch_assoc($settingsQuery)) {
+                $clinicName = $settings['clinic_name'];
+                $clinicAddress = $settings['address'];
+                $clinicContact = $settings['contact'];
+            }
+        }
+
+        $subject = "APPOINTMENT CANCELLED - " . $clinicName;
         $bodyHtml = "
             <div style=\"font-family: Arial, sans-serif; color: #333; line-height: 1.6;\">
-                <h2 style=\"color: #d33;\">MINDERO HOSPITAL</h2>
+                <h2 style=\"color: #d33;\">" . htmlspecialchars(strtoupper($clinicName)) . "</h2>
                 <p>Hello, <strong>" . htmlspecialchars($toName) . "</strong>!</p>
                 <p>We regret to inform you that your appointment request has been <strong>CANCELLED</strong>.</p>
                 <hr style=\"border: none; border-top: 1px solid #ddd;\" />
@@ -92,8 +106,9 @@ if($update){
                 <hr style=\"border: none; border-top: 1px solid #ddd;\" />
                 <p><strong>Important Message:</strong></p>
                 <p>If you still wish to consult, please submit another appointment request.</p>
-                <p>Thank you for choosing Mindero Hospital.</p>
-                <p style=\"font-size: 12px; color: #666; margin-top: 20px;\">Mindero Hospital, Kalasan, Pagadian City, Zamboanga del Sur<br>Contact No.: 0965-7435-678</p>
+                <p>Thank you for choosing " . htmlspecialchars($clinicName) . ".</p>
+                <hr style=\"border: none; border-top: 1px solid #ddd;\" />
+                <p style=\"font-size: 12px; color: #666; margin-top: 20px;\">" . htmlspecialchars($clinicName) . ", " . htmlspecialchars($clinicAddress) . "<br>Contact No.: " . htmlspecialchars($clinicContact) . "</p>
             </div>
         ";
         

@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded", function () {
 
     const modal = document.getElementById("doctorModal");
     const closeBtn = document.getElementById("closeDoctorModal");
@@ -16,62 +16,42 @@ document.addEventListener("DOMContentLoaded", function(){
 
     let groupedSchedules = {};
 
-    // SEARCH
-    const searchInput = document.getElementById("searchDoctor");
-
-    if(searchInput){
-
-        searchInput.addEventListener("keyup", function(){
-
-            let value = this.value.toLowerCase();
-
-            document.querySelectorAll("tbody tr").forEach(row => {
-
-                row.style.display =
-                    row.innerText.toLowerCase().includes(value)
-                    ? ""
-                    : "none";
-
-            });
-
-        });
-
-    }
+    // SEARCH logic removed in favor of PHP server-side search and pagination.
 
     // VIEW DOCTOR SCHEDULE
-    document.addEventListener("click", function(e){
+    document.addEventListener("click", function (e) {
 
         let btn = e.target;
 
-        while(btn && !btn.classList.contains("view-btn")){
+        while (btn && !btn.classList.contains("view-btn")) {
             btn = btn.parentElement;
         }
 
-        if(!btn) return;
+        if (!btn) return;
 
         let doctorId = btn.dataset.id;
 
         fetch("ajax/get_doctor_schedule.php?id=" + doctorId)
 
-        .then(res => res.json())
+            .then(res => res.json())
 
-        .then(data => {
+            .then(data => {
 
-            doctorName.innerHTML =
-                "Doctor : " + data.doctor.doctor_name;
+                doctorName.innerHTML =
+                    "Doctor : " + data.doctor.doctor_name;
 
-            doctorSpecialization.innerHTML =
-                "Specialization : " + data.doctor.specialization;
+                doctorSpecialization.innerHTML =
+                    "Specialization : " + data.doctor.specialization;
 
-            groupedSchedules = data.groupedSchedules;
+                groupedSchedules = data.groupedSchedules;
 
-            let monthHtml = "";
+                let monthHtml = "";
 
-            if(data.months.length > 0){
+                if (data.months.length > 0) {
 
-                data.months.forEach(month => {
+                    data.months.forEach(month => {
 
-                    monthHtml += `
+                        monthHtml += `
                     <tr>
                         <td>${month}</td>
                         <td>
@@ -83,11 +63,11 @@ document.addEventListener("DOMContentLoaded", function(){
                     </tr>
                     `;
 
-                });
+                    });
 
-            }else{
+                } else {
 
-                monthHtml = `
+                    monthHtml = `
                 <tr>
                     <td colspan="2">
                         No Schedule Available
@@ -95,33 +75,33 @@ document.addEventListener("DOMContentLoaded", function(){
                 </tr>
                 `;
 
-            }
+                }
 
-            monthTableBody.innerHTML = monthHtml;
+                monthTableBody.innerHTML = monthHtml;
 
-            monthView.style.display = "block";
-            scheduleView.style.display = "none";
+                monthView.style.display = "block";
+                scheduleView.style.display = "none";
 
-            modal.style.display = "flex";
+                modal.style.display = "flex";
 
-        })
+            })
 
-        .catch(error => {
-            console.log(error);
-        });
+            .catch(error => {
+                console.log(error);
+            });
 
     });
 
     // VIEW MONTH DETAILS
-    document.addEventListener("click", function(e){
+    document.addEventListener("click", function (e) {
 
         let btn = e.target;
 
-        while(btn && !btn.classList.contains("view-month-btn")){
+        while (btn && !btn.classList.contains("view-month-btn")) {
             btn = btn.parentElement;
         }
 
-        if(!btn) return;
+        if (!btn) return;
 
         let month = btn.dataset.month;
 
@@ -151,7 +131,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
         schedules.forEach(row => {
 
-            if(!groupedByDate[row.formatted_date]){
+            if (!groupedByDate[row.formatted_date]) {
                 groupedByDate[row.formatted_date] = [];
             }
 
@@ -160,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function(){
         });
 
         // BUILD TABLE
-        for(let date in groupedByDate){
+        for (let date in groupedByDate) {
 
             html += `
             <tr style="background:#f5f5f5;">
@@ -177,10 +157,10 @@ document.addEventListener("DOMContentLoaded", function(){
 
                 let statusBadge = "";
 
-                if(row.status === "Full"){
+                if (row.status === "Full") {
 
                     statusBadge =
-                    `<span style="
+                        `<span style="
                         color:#fff;
                         background:red;
                         padding:4px 10px;
@@ -190,10 +170,10 @@ document.addEventListener("DOMContentLoaded", function(){
                         Full
                     </span>`;
 
-                }else{
+                } else {
 
                     statusBadge =
-                    `<span style="
+                        `<span style="
                         color:#fff;
                         background:green;
                         padding:4px 10px;
@@ -250,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function(){
     });
 
     // BACK BUTTON
-    backBtn.onclick = function(){
+    backBtn.onclick = function () {
 
         scheduleView.style.display = "none";
         monthView.style.display = "block";
@@ -258,16 +238,16 @@ document.addEventListener("DOMContentLoaded", function(){
     };
 
     // CLOSE MODAL
-    closeBtn.onclick = function(){
+    closeBtn.onclick = function () {
 
         modal.style.display = "none";
 
     };
 
     // CLICK OUTSIDE
-    window.onclick = function(e){
+    window.onclick = function (e) {
 
-        if(e.target === modal){
+        if (e.target === modal) {
 
             modal.style.display = "none";
 

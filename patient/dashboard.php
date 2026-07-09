@@ -75,8 +75,8 @@ ORDER BY appointments.created_at DESC
 
 <title>Patient Dashboard</title>
 
-<link rel="stylesheet" href="/clinic-system/patient/css/sidebar.css">
-<link rel="stylesheet" href="/clinic-system/patient/css/dashboard.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/dashboard.css">
 <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
@@ -135,40 +135,54 @@ ORDER BY appointments.created_at DESC
                 <th>Date</th>
                 <th>Time</th>
                 <th>Status</th>
+                <th>Ticket</th>
             </tr>
         </thead>
 
        <tbody>
 
-<?php while($row = mysqli_fetch_assoc($appointments)) { ?>
-
-<tr>
-
-    <td><?php echo $row['doctor_name']; ?></td>
-
-    <td><?php echo $row['specialization']; ?></td>
-
-    <td>
-        <?php echo date("F d, Y", strtotime($row['schedule_date'])); ?>
-    </td>
-
-    <td>
-        <?php echo $row['schedule_time']; ?>
-    </td>
-
-    <td>
-        <span class="status <?php echo strtolower($row['status']); ?>">
-            <?php echo $row['status']; ?>
-        </span>
-    </td>
-</tr>
-<?php 
-}
-  ?>
+<?php if (mysqli_num_rows($appointments) > 0) { ?>
+    <?php while($row = mysqli_fetch_assoc($appointments)) { ?>
+    <tr>
+        <td><?php echo $row['doctor_name']; ?></td>
+        <td><?php echo $row['specialization']; ?></td>
+        <td><?php echo date("F d, Y", strtotime($row['schedule_date'])); ?></td>
+        <td><?php echo $row['schedule_time']; ?></td>
+        <td>
+            <span class="status <?php echo strtolower($row['status']); ?>">
+                <?php echo $row['status']; ?>
+            </span>
+        </td>
+        <td>
+            <?php if ($row['status'] == 'Approved') { ?>
+                <button class="view-ticket-btn" 
+                        data-queue="<?php echo htmlspecialchars($row['queue_number']); ?>"
+                        data-code="<?php echo htmlspecialchars($row['appointment_code']); ?>"
+                        data-doctor="<?php echo htmlspecialchars($row['doctor_name']); ?>"
+                        data-specialization="<?php echo htmlspecialchars($row['specialization']); ?>"
+                        data-date="<?php echo htmlspecialchars(date("F d, Y", strtotime($row['schedule_date']))); ?>"
+                        data-time="<?php echo htmlspecialchars($row['schedule_time']); ?>"
+                        data-patient="<?php echo htmlspecialchars($patient_name); ?>">
+                    <i class="fas fa-ticket-alt"></i> View Ticket
+                </button>
+            <?php } else { ?>
+                <span class="no-ticket-placeholder">-</span>
+            <?php } ?>
+        </td>
+    </tr>
+    <?php } ?>
+<?php } else { ?>
+    <tr>
+        <td colspan="6" style="text-align: center; padding: 30px; color: rgba(255,255,255,0.6);">
+            No appointments found.
+        </td>
+    </tr>
+<?php } ?>
 </tbody>
     </table>
 </div>
     </div>
 </div>
+<?php include("includes/ticket_modal.php"); ?>
 </body>
 </html>

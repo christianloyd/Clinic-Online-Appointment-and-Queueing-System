@@ -114,63 +114,109 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <div class="notification-bell">
 
-        <i class="fas fa-bell"
-        id="bellBtn"></i>
+        <i class="fas fa-bell" id="bellBtn"></i>
 
-        <span class="notif-count">
+        <?php if($notifCount > 0): ?>
+        <span class="notif-count"><?php echo $notifCount; ?></span>
+        <?php endif; ?>
 
-            <?php echo $notifCount; ?>
+        <div class="notification-dropdown" id="notificationDropdown">
 
-        </span>
+            <!-- Dropdown Header -->
+            <div class="notif-header">
+                <div class="notif-header-left">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+                <?php if($notifCount > 0): ?>
+                <span class="notif-badge-unread"><?php echo $notifCount; ?> new</span>
+                <?php endif; ?>
+            </div>
 
-        <div class="notification-dropdown"
-        id="notificationDropdown">
-
-            <h4>Notifications</h4>
+            <!-- Notification List -->
+            <div class="notif-list">
 
             <?php
-
-            $notifications=mysqli_query($conn,"
-                SELECT *
-                FROM notifications
+            $notifications = mysqli_query($conn,"
+                SELECT * FROM notifications
                 ORDER BY created_at DESC
                 LIMIT 10
             ");
 
+            if(mysqli_num_rows($notifications) > 0):
+                while($n = mysqli_fetch_assoc($notifications)):
+
+                    // Pick icon and color by message keyword
+                    $msg = strtolower($n['message']);
+                    if(str_contains($msg, 'cancel')) {
+                        $iconClass = 'fa-circle-xmark';
+                        $typeClass = 'notif-type-cancelled';
+                        $typeLabel = 'Cancelled';
+                    } elseif(str_contains($msg, 'complet')) {
+                        $iconClass = 'fa-circle-check';
+                        $typeClass = 'notif-type-completed';
+                        $typeLabel = 'Completed';
+                    } elseif(str_contains($msg, 'approv')) {
+                        $iconClass = 'fa-calendar-check';
+                        $typeClass = 'notif-type-approved';
+                        $typeLabel = 'Approved';
+                    } elseif(str_contains($msg, 'book') || str_contains($msg, 'new')) {
+                        $iconClass = 'fa-calendar-plus';
+                        $typeClass = 'notif-type-new';
+                        $typeLabel = 'New';
+                    } else {
+                        $iconClass = 'fa-circle-info';
+                        $typeClass = 'notif-type-info';
+                        $typeLabel = 'Info';
+                    }
+
+                    $isUnread = (isset($n['status']) && $n['status'] === 'Unread');
             ?>
 
-            <div class="notif-list">
+                <div class="notif-item <?php echo $isUnread ? 'notif-unread' : ''; ?>">
+                    <div class="notif-icon-wrap <?php echo $typeClass; ?>">
+                        <i class="fas <?php echo $iconClass; ?>"></i>
+                    </div>
+                    <div class="notif-content">
+                        <p class="notif-message"><?php echo htmlspecialchars($n['message']); ?></p>
+                        <div class="notif-meta">
+                            <span class="notif-type-chip <?php echo $typeClass; ?>"><?php echo $typeLabel; ?></span>
+                            <span class="notif-time">
+                                <i class="far fa-clock"></i>
+                                <?php
+                                    $ts = strtotime($n['created_at']);
+                                    $diff = time() - $ts;
+                                    if($diff < 60) echo 'Just now';
+                                    elseif($diff < 3600) echo floor($diff/60) . 'm ago';
+                                    elseif($diff < 86400) echo floor($diff/3600) . 'h ago';
+                                    else echo date('M d, Y', $ts);
+                                ?>
+                            </span>
+                        </div>
+                    </div>
+                    <?php if($isUnread): ?>
+                    <span class="notif-dot"></span>
+                    <?php endif; ?>
+                </div>
 
             <?php
-            if(mysqli_num_rows($notifications)>0){
+                endwhile;
+            else:
             ?>
+                <div class="notif-empty">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>You're all caught up!</p>
+                    <small>No notifications yet.</small>
+                </div>
+            <?php endif; ?>
 
-                <?php
-                while($n=mysqli_fetch_assoc($notifications)){
-                ?>
+            </div>
 
-                    <div class="notif-item">
-
-                        <?php echo $n['message']; ?>
-
-                        <br>
-
-                        <small>
-
-                        <?php echo $n['created_at']; ?>
-
-                        </small>
-
-                    </div>
-
-                <?php } ?>
-
-            <?php }else{ ?>
-
-                <p>No notifications yet</p>
-
-            <?php } ?>
-
+            <!-- Dropdown Footer -->
+            <div class="notif-footer">
+                <a href="javascript:void(0)" id="markAllReadBtn">
+                    <i class="fas fa-check-double"></i> Mark all as read
+                </a>
             </div>
 
         </div>

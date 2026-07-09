@@ -52,8 +52,8 @@ $appointments = mysqli_query($conn, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Appointments - Patient Portal</title>
-    <link rel="stylesheet" href="/clinic-system/patient/css/sidebar.css">
-    <link rel="stylesheet" href="/clinic-system/patient/css/dashboard.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         .filter-container {
@@ -118,6 +118,7 @@ $appointments = mysqli_query($conn, $sql);
                         <th>Date</th>
                         <th>Time</th>
                         <th>Status</th>
+                        <th>Ticket</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -133,11 +134,27 @@ $appointments = mysqli_query($conn, $sql);
                                         <?php echo $row['status']; ?>
                                     </span>
                                 </td>
+                                <td>
+                                    <?php if ($row['status'] == 'Approved') { ?>
+                                        <button class="view-ticket-btn" 
+                                                data-queue="<?php echo htmlspecialchars($row['queue_number']); ?>"
+                                                data-code="<?php echo htmlspecialchars($row['appointment_code']); ?>"
+                                                data-doctor="<?php echo htmlspecialchars($row['doctor_name']); ?>"
+                                                data-specialization="<?php echo htmlspecialchars($row['specialization']); ?>"
+                                                data-date="<?php echo htmlspecialchars(date("F d, Y", strtotime($row['schedule_date']))); ?>"
+                                                data-time="<?php echo htmlspecialchars($row['schedule_time']); ?>"
+                                                data-patient="<?php echo htmlspecialchars($patient_name); ?>">
+                                            <i class="fas fa-ticket-alt"></i> View Ticket
+                                        </button>
+                                    <?php } else { ?>
+                                        <span class="no-ticket-placeholder">-</span>
+                                    <?php } ?>
+                                </td>
                             </tr>
                         <?php } ?>
                     <?php } else { ?>
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 30px; color: rgba(255,255,255,0.6);">
+                            <td colspan="6" style="text-align: center; padding: 30px; color: rgba(255,255,255,0.6);">
                                 No appointments found.
                             </td>
                         </tr>
@@ -147,5 +164,6 @@ $appointments = mysqli_query($conn, $sql);
         </div>
     </div>
 </div>
+<?php include("includes/ticket_modal.php"); ?>
 </body>
 </html>

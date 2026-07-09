@@ -35,10 +35,10 @@ while($row = mysqli_fetch_assoc($doctors_res)){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Appointment - Patient Portal</title>
-    <link rel="stylesheet" href="/clinic-system/patient/css/sidebar.css">
-    <link rel="stylesheet" href="/clinic-system/patient/css/dashboard.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/clinic-system/patient/css/book_appointment.css">
+    <link rel="stylesheet" href="css/book_appointment.css">
 
 </head>
 <body>
@@ -147,5 +147,5 @@ while($row = mysqli_fetch_assoc($doctors_res)){
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="/clinic-system/patient/js/book_appointment.js"></script>
+<script src="js/book_appointment.js"></script>
 </body>

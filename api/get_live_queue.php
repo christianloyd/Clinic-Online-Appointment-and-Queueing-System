@@ -26,7 +26,7 @@ if (mysqli_num_rows($docQuery) == 0) {
 $doctor = mysqli_fetch_assoc($docQuery);
 $doctor_name = $doctor['doctor_name'];
 $specialization = $doctor['specialization'];
-$profile_photo = $doctor['profile_photo'] ? "/clinic-system/uploads/doctors/" . $doctor['profile_photo'] : "";
+$profile_photo = $doctor['profile_photo'] ? "uploads/doctors/" . $doctor['profile_photo'] : "";
 
 // 2. Check if doctor is available on that date
 // A doctor is available if there is an entry in doctor_schedule_dates for that date with status = 'open'
