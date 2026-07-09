@@ -4,13 +4,21 @@ include("config/database.php");
 // Get doctor_id and date from query parameters
 $doctor_id = isset($_GET['doctor_id']) ? intval($_GET['doctor_id']) : 0;
 $date = isset($_GET['date']) ? mysqli_real_escape_string($conn, $_GET['date']) : date('Y-m-d');
+
+// Fetch dynamic clinic settings
+$settings_query = mysqli_query($conn, "SELECT clinic_name FROM clinic_settings ORDER BY id DESC LIMIT 1");
+$clinic_name = "Mindero Clinic";
+if ($settings_query && mysqli_num_rows($settings_query) > 0) {
+    $settings = mysqli_fetch_assoc($settings_query);
+    $clinic_name = $settings['clinic_name'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindero Clinic - Live Queue Monitor</title>
+    <title><?php echo htmlspecialchars($clinic_name); ?> - Live Queue Monitor</title>
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +33,7 @@ $date = isset($_GET['date']) ? mysqli_real_escape_string($conn, $_GET['date']) :
     <header>
         <a href="queue_monitor.php" class="header-logo">
             <i class="fas fa-microscope"></i>
-            <h1>MINDERO<span> CLINIC</span></h1>
+            <h1><?php echo htmlspecialchars($clinic_name); ?></h1>
         </a>
         <div class="header-right">
             <button class="btn-settings" onclick="openTTSModal()" title="Voice Announcer Settings">
